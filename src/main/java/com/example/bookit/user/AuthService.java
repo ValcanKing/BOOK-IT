@@ -3,6 +3,7 @@ package com.example.bookit.user;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import com.example.bookit.common.ConflictException;
 import com.example.bookit.user.AuthDTOs.*;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -19,9 +20,9 @@ public class AuthService {
     }
 
     @Transactional
-    public TokenResponse register(RegisterRequest request) {
+    public TokenResponse register(RegisterRequest request) throws ConflictException {
         if (users.existsByEmailIgnoreCase(request.email().trim().toLowerCase())) {
-            throw new IllegalArgumentException("Email address is already in use");
+            throw new ConflictException("Email address is already in use");
         }
 
         String encodedPassword = passwordEncoder.encode(request.password());

@@ -1,5 +1,6 @@
 package com.example.bookit.user;
 
+import com.example.bookit.common.ConflictException;
 import com.example.bookit.user.AuthDTOs.LoginRequest;
 import com.example.bookit.user.AuthDTOs.RegisterRequest;
 import com.example.bookit.user.AuthDTOs.TokenResponse;
@@ -23,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
         }
 
         @PostMapping("/register")
-        public ResponseEntity<TokenResponse> register(@Valid @RequestBody RegisterRequest request) {
+        public ResponseEntity<TokenResponse> register(@Valid @RequestBody RegisterRequest request) throws ConflictException {
             TokenResponse tokenResponse = authService.register(request);
             return ResponseEntity.status(HttpStatus.CREATED).body(tokenResponse);
         }
