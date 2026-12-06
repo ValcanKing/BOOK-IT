@@ -12,7 +12,7 @@ import org.springframework.data.annotation.Id;
 public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
     @Email
     @Column(nullable =false ,unique =true)
     private String email;
@@ -33,7 +33,7 @@ public class AppUser {
     protected AppUser() {
     }
     public AppUser(Long id, String email, String passwordHash, String fullName, Role role, Instant createdAt) {
-        this.Id = Id;
+        this.id = id;
         this.email = email;
         this.passwordHash = passwordHash;
         this.fullName = fullName;
@@ -51,11 +51,11 @@ public class AppUser {
     // Getters and Setters
 
     public Long getId() {
-        return Id;
+        return id;
     }
 
-    public void setId(Long Id) {
-        this.Id = Id;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getEmail() {
