@@ -56,4 +56,53 @@ public class Booking {
         this.createdAt = Instant.now();
     }
 
+    public void cancel() {
+        this.bookingStatus = BookingStatus.CANCELLED;
+    }
+
+    public boolean isOwnedBy(Long userId) {
+        return user.getId().equals(userId);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Space getSpace() {
+        return space;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getAttendees() {
+        return attendees;
+    }
+
+    public Instant getStartTime() {
+        return startTime;
+    }
+
+    public Instant getEndTime() {
+        return endTime;
+    }
+
+    public BookingStatus getStatus() {
+        return bookingStatus;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+
 }
